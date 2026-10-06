@@ -55,12 +55,17 @@ class HealthDataOperations(
         }
 
         scope.launch {
-            result.success(
-                    healthConnectClient
-                            .permissionController
-                            .getGrantedPermissions()
-                            .containsAll(permList),
-            )
+            try {
+                result.success(
+                        healthConnectClient
+                                .permissionController
+                                .getGrantedPermissions()
+                                .containsAll(permList),
+                )
+            } catch (e: Exception) {
+                Log.e("FLUTTER_HEALTH", "Error checking permissions", e)
+                result.success(false)
+            }
         }
     }
 
@@ -105,11 +110,16 @@ class HealthDataOperations(
      */
     fun isHealthDataHistoryAvailable(call: MethodCall, result: Result) {
         scope.launch {
-            result.success(
-                    healthConnectClient.features.getFeatureStatus(
-                            HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_HISTORY
-                    ) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
-            )
+            try {
+                result.success(
+                        healthConnectClient.features.getFeatureStatus(
+                                HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_HISTORY
+                        ) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
+                )
+            } catch (e: Exception) {
+                Log.e("FLUTTER_HEALTH", "Error checking history feature", e)
+                result.success(false)
+            }
         }
     }
 
@@ -122,12 +132,17 @@ class HealthDataOperations(
      */
     fun isHealthDataHistoryAuthorized(call: MethodCall, result: Result) {
         scope.launch {
-            result.success(
-                    healthConnectClient
-                            .permissionController
-                            .getGrantedPermissions()
-                            .containsAll(listOf(PERMISSION_READ_HEALTH_DATA_HISTORY)),
-            )
+            try {
+                result.success(
+                        healthConnectClient
+                                .permissionController
+                                .getGrantedPermissions()
+                                .containsAll(listOf(PERMISSION_READ_HEALTH_DATA_HISTORY)),
+                )
+            } catch (e: Exception) {
+                Log.e("FLUTTER_HEALTH", "Error checking history permissions", e)
+                result.success(false)
+            }
         }
     }
 
@@ -140,11 +155,16 @@ class HealthDataOperations(
      */
     fun isHealthDataInBackgroundAvailable(call: MethodCall, result: Result) {
         scope.launch {
-            result.success(
-                    healthConnectClient.features.getFeatureStatus(
-                            HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_IN_BACKGROUND
-                    ) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
-            )
+            try {
+                result.success(
+                        healthConnectClient.features.getFeatureStatus(
+                                HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_IN_BACKGROUND
+                        ) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
+                )
+            } catch (e: Exception) {
+                Log.e("FLUTTER_HEALTH", "Error checking background feature", e)
+                result.success(false)
+            }
         }
     }
 
@@ -157,12 +177,17 @@ class HealthDataOperations(
      */
     fun isHealthDataInBackgroundAuthorized(call: MethodCall, result: Result) {
         scope.launch {
-            result.success(
-                    healthConnectClient
-                            .permissionController
-                            .getGrantedPermissions()
-                            .containsAll(listOf(PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND)),
-            )
+            try {
+                result.success(
+                        healthConnectClient
+                                .permissionController
+                                .getGrantedPermissions()
+                                .containsAll(listOf(PERMISSION_READ_HEALTH_DATA_IN_BACKGROUND)),
+                )
+            } catch (e: Exception) {
+                Log.e("FLUTTER_HEALTH", "Error checking background permissions", e)
+                result.success(false)
+            }
         }
     }
 
@@ -175,11 +200,16 @@ class HealthDataOperations(
      */
     fun isSkinTemperatureAvailable(call: MethodCall, result: Result) {
         scope.launch {
-            result.success(
-                    healthConnectClient.features.getFeatureStatus(
-                            HealthConnectFeatures.FEATURE_SKIN_TEMPERATURE
-                    ) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
-            )
+            try {
+                result.success(
+                        healthConnectClient.features.getFeatureStatus(
+                                HealthConnectFeatures.FEATURE_SKIN_TEMPERATURE
+                        ) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
+                )
+            } catch (e: Exception) {
+                Log.e("FLUTTER_HEALTH", "Error checking skin temp feature", e)
+                result.success(false)
+            }
         }
     }
 
